@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazing Age Calculator</title>
+    <link rel="stylesheet" href="Age.css">
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+  <h2 class="head"> Welcome to Amazing Age Calculator</h2>
+  <label for="dateOfBirth">Enter your date of birth:</label>
+  <input type="date" id="dateOfBirth" /> <br>
+  <button onclick="calculateAge()">Calculate</button>
+  <button onclick="resetForm()">Reset</button>
+  <button onclick="window.print()">Print</button>
+  <div id="result" style="margin-top: 10px;"></div>
+</div>
+</div>
+
+  <script>
+    function calculateAge() {
+      const dobInput = document.getElementById("dateOfBirth").value;
+      const resultDiv = document.getElementById("result");
+
+      if (!dobInput) {
+        resultDiv.style.color = "red";
+        resultDiv.style.fontSize = 200;
+        resultDiv.innerHTML = "Please enter your date of birth.";
+        return;
+      }
+
+      const birthDate = new Date(dobInput);
+      const today = new Date();
+
+      if (birthDate > today) {
+        resultDiv.style.color = "red";
+        resultDiv.innerHTML = "Birth date cannot be in the future.";
+        return;
+      }
+
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const monthDiff = today.getMonth() - birthDate.getMonth();
+      const dayDiff = today.getDate() - birthDate.getDate();
+
+      if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+        age--;
+      }
+
+      resultDiv.style.color = "black";
+      resultDiv.innerHTML = `You are ${age} year${age !== 1 ? "s" : ""} old.`;
+    }
+
+    function resetForm() {
+      document.getElementById("dateOfBirth").value = "";
+      document.getElementById("result").innerHTML = "";
+    }
+  </script>
+
+</body>
+</html>
